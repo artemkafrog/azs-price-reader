@@ -1,0 +1,15 @@
+[project]
+name = "azs-prices"
+version = "0.1.0"
+description = "Сквозное распознавание цен на информационных стелах АЗС"
+requires-python = ">=3.9"
+dependencies = ["numpy", "opencv-python-headless", "pyyaml"]
+
+[project.optional-dependencies]
+full = ["torch", "torchvision", "ultralytics", "timm", "pytorch-lightning", "nltk"]
+
+[tool.setuptools]
+packages = ["azs_prices"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

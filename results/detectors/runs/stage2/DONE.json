@@ -1,0 +1,13 @@
+{
+ "job": "stage2",
+ "finished": "2026-12-05 11:05:34",
+ "metrics": {
+  "metrics/precision(B)": 0.9035819681352822,
+  "metrics/recall(B)": 0.8698621481747427,
+  "metrics/mAP50(B)": 0.9384081836908336,
+  "metrics/mAP50-95(B)": 0.6510220627084566
+ },
+ "model": "yolo26m.pt",
+ "imgsz": 640,
+ "epochs": 40
+}

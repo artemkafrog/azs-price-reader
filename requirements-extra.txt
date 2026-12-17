@@ -1,0 +1,6 @@
+# Необязательное: ставьте по необходимости, отдельно от requirements.txt
+gdown        # scripts/download_weights.py
+gradio       # app.py (демо)
+onnx         # scripts/export_onnx.py
+onnxruntime
+pytest       # тесты

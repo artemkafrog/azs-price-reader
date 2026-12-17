@@ -1,0 +1,13 @@
+{
+ "job": "single3",
+ "finished": "2026-12-08 01:11:28",
+ "metrics": {
+  "metrics/precision(B)": 0.9153108799443417,
+  "metrics/recall(B)": 0.8572114082514545,
+  "metrics/mAP50(B)": 0.9082578966365688,
+  "metrics/mAP50-95(B)": 0.5977350309957257
+ },
+ "model": "yolo26m.pt",
+ "imgsz": 1280,
+ "epochs": 40
+}

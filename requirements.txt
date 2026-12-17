@@ -1,0 +1,10 @@
+# Минимальный набор для инференса. torch и torchvision подтягиваются вместе с ultralytics;
+# если нужен CPU-вариант (без CUDA, ~200 МБ вместо нескольких ГБ), поставьте torch ДО этого файла (см. README).
+numpy
+opencv-python-headless
+pyyaml
+ultralytics==8.4.227        # версия, на которой обучены детекторы (detectors_training.ipynb)
+# PARSeq через torch.hub (baudm/parseq); версии как при обучении OCR (ocr_training.ipynb)
+pytorch-lightning==2.0.9
+timm==0.9.16
+nltk

@@ -1,0 +1,27 @@
+# Конфигурация сквозного пайплайна. Пути к весам — относительно этого файла.
+mode: cascade            # cascade | single
+device: auto             # auto | cpu | cuda:0
+
+weights:
+  stage1: weights/detectors/stage1_best.pt     # stela, price_board (вход 640)
+  stage2: weights/detectors/stage2_best.pt     # one_price на вырезке табло (вход 640)
+  single: weights/detectors/single3_best.pt    # stela, price_board, one_price (вход 1280)
+  ocr:    weights/ocr/parseq_v2/best           # дообученный PARSeq (файл best.pt или папка)
+
+# Пороги conf=0.25 — те же, что в cascade_eval.json и single_eval.json (разделы 3.2–3.3 отчёта).
+# Метрики детекторов (таблица 5) считались при conf=0.001; для эксплуатации порог можно подбирать.
+stage1: {imgsz: 640,  conf: 0.25, iou: 0.7}
+stage2: {imgsz: 640,  conf: 0.25, iou: 0.7, board_margin: 0.10}
+single: {imgsz: 1280, conf: 0.25, iou: 0.7, keep_orphan_prices: false}
+
+ocr:
+  parseq_repo: baudm/parseq   # или путь к локальному клону репозитория PARSeq (работа без интернета)
+  pad: 0.04                   # поле вокруг цены при вырезке (как в обучении OCR)
+  min_box_h: 14
+  min_box_w: 24
+  min_conf: 0.0               # цены с уверенностью OCR ниже порога помечаются valid=false
+  batch_size: 32
+  fp16: true
+
+postprocess:
+  fuel_grade_prefixes: ["92", "95", "98"]

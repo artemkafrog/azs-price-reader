@@ -1,0 +1,7 @@
+{
+ "gt_boards": 527,
+ "board_recall": 0.8766603415559773,
+ "count_exact_of_matched": 0.6688311688311688,
+ "count_exact_of_all": 0.5863377609108159,
+ "count_MAE": 0.6125541125541125
+}
