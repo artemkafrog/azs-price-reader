@@ -61,3 +61,14 @@ def test_single_price_goes_to_smallest_containing_board():
     sizes = {b.id: len(b.prices) for b in r.boards}
     small = min(r.boards, key=lambda b: (b.box[2] - b.box[0]) * (b.box[3] - b.box[1]))
     assert len(small.prices) == 1 and sum(sizes.values()) == 1
+
+
+def test_resolve_weight_searches_subfolders(tmp_path):
+    import pytest
+    from azs_prices.pipeline import resolve_weight
+    (tmp_path / "weights" / "detectors" / "final_runs" / "stage1").mkdir(parents=True)
+    f = tmp_path / "weights" / "detectors" / "final_runs" / "stage1" / "stage1_best.pt"
+    f.write_bytes(b"x")
+    assert resolve_weight(str(tmp_path / "weights" / "detectors" / "stage1_best.pt")) == str(f)
+    with pytest.raises(FileNotFoundError):
+        resolve_weight(str(tmp_path / "weights" / "detectors" / "nope.pt"))

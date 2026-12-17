@@ -1,6 +1,8 @@
 # azs-price-reader — распознавание цен на информационных стелах АЗС
 
-Сквозной пайплайн **фото → стела → табло → цена → значение**, разработанный в рамках учебной практики. Входное изображение — фотография стелы АЗС, выход — JSON с рамками стелы, табло и отдельных цен в координатах исходного кадра и распознанными значениями.
+Сквозной пайплайн **фото → стела → табло → цена → значение**, разработанный в рамках учебной практики
+(СПбГУ, «Искусственный интеллект и наука о данных»). Входное изображение — фотография стелы АЗС;
+выход — JSON с рамками стелы, табло и отдельных цен в координатах исходного кадра и распознанными значениями.
 
 ```
 фото ─► ступень 1: YOLO26m (640)     ─► стела, price_board
@@ -20,11 +22,10 @@
 ```bash
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 # без видеокарты (быстро и легко, ~200 МБ):
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+pip install "torch==2.11.0" torchvision --index-url https://download.pytorch.org/whl/cpu   # версия как при обучении OCR
 # с видеокартой NVIDIA этот шаг можно пропустить — torch подтянется сам
 pip install -r requirements.txt
-pip install gdown                                         # для скачивания весов
-python scripts/download_weights.py                        # веса с Google Drive → weights/
+python scripts/download_weights.py                        # веса по ссылкам из weights/manifest.json → weights/
 python scripts/predict.py samples/ --draw                 # результаты в out/
 ```
 
@@ -85,9 +86,23 @@ python scripts/benchmark.py samples/ --device cpu   # время по этапа
 | `data/` | разметка реальных вырезок `real_review.jsonl`, описание наборов данных |
 | `docs/` | архитектура, воспроизведение экспериментов |
 
+## Результаты
+
+Метрики на тестовой части (подробнее — таблицы 5–8 отчёта, файлы в `results/`):
+
+| Модель | mAP50 | Примечание |
+|---|---|---|
+| Ступень 1 (стела, табло) | 0,9387 | `results/detectors/stage1_test_metrics.json` |
+| Ступень 2 (цена на табло) | 0,9441 | `results/detectors/stage2_test_metrics.json` |
+| Однопроходная (3 класса) | 0,9122 | `results/detectors/single3_test_metrics.json` |
+
+Верное число цен на табло среди всех эталонных: каскад 0,5313, однопроходная модель 0,5863.
+OCR на реальных вырезках: PARSeq дообученный — exact match 0,9048 (19 из 21 вырезки); малый тест, интерпретировать осторожно
+(`results/ocr/`). Сквозная оценка «фото → список цен» — `scripts/eval_e2e.py`.
+
 ## Данные и веса
 
-* Детекторы и OCR: Google Drive (ссылки в `scripts/download_weights.py`, [weights/README.md](weights/README.md)).
+* Веса детекторов и OCR: GitHub Releases / Hugging Face (ссылки в `weights/manifest.json`, инструкция — [weights/README.md](weights/README.md)); запасной вариант — Google Drive.
 * Набор с рамками трёх классов: Roboflow, проект `ocr_gas_stations` (workspace `artemkas-workspace-ezfqj`).
 * Вырезки цен и разметка: Kaggle (см. [data/README.md](data/README.md)).
 
@@ -96,3 +111,10 @@ python scripts/benchmark.py samples/ --device cpu   # время по этапа
 * Классы детектора не различают вид топлива: пайплайн возвращает цены в порядке чтения, но не «АИ-95 — 55,40».
 * Качество OCR на реальных вырезках измерялось на малом тесте (см. отчёт, раздел 3.4); сквозная оценка требует эталона из `make_gt_template.py`.
 * Задержки в отчёте измерены в среде эксперимента, не на целевом устройстве.
+
+## Лицензии и данные
+
+* Код проекта — укажите лицензию по своему выбору (файл `LICENSE`).
+* Зависимости имеют собственные условия: **Ultralytics (YOLO) распространяется под AGPL-3.0**, PARSeq — Apache-2.0.
+  Если вы публикуете веса и код, учитывайте это (для коммерческого использования у Ultralytics есть отдельная лицензия).
+* Датасеты (Roboflow, Kaggle) и фотографии могут иметь свои условия использования; в репозиторий изображения не входят.

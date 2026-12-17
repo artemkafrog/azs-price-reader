@@ -1,0 +1,25 @@
+{
+  "_comment": "Заполните url после загрузки файлов в GitHub Releases или Hugging Face (см. weights/README.md). sha256 — по желанию (sha256sum файл).",
+  "files": {
+    "stage1_best.pt": {
+      "path": "weights/detectors/stage1_best.pt",
+      "url": "https://github.com/artemkafrog/azs-price-reader/releases/download/v0.1.0/stage1_best.pt",
+      "sha256": "48eb04caaf8a92c65b658893a7205b6a28c217fe7cefe5f614a4b7aba5e1b869"
+    },
+    "stage2_best.pt": {
+      "path": "weights/detectors/stage2_best.pt",
+      "url": "https://github.com/artemkafrog/azs-price-reader/releases/download/v0.1.0/stage2_best.pt",
+      "sha256": "faff21db7bf9d14935c99a6cf9cdecbea86ce1e625c5fcb6b95de6fb7e4c3256"
+    },
+    "single3_best.pt": {
+      "path": "weights/detectors/single3_best.pt",
+      "url": "https://github.com/artemkafrog/azs-price-reader/releases/download/v0.1.0/single3_best.pt",
+      "sha256": "340edc72a795c22949e3cd61bf8f20a847cd216e41f4bec6c973cb9796620043"
+    },
+    "parseq_v2_best.pt": {
+      "path": "weights/ocr/parseq_v2/best.pt",
+      "url": "https://github.com/artemkafrog/azs-price-reader/releases/download/v0.1.0/parseq_v2_best.pt",
+      "sha256": "95dbfebcbbaa037aca1a72adf8ea03c2c096fbfd1a444af90284b17f052f56ae"
+    }
+  }
+}

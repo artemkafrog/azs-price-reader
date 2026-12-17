@@ -78,7 +78,15 @@ class ParseqOCR:
         self.fp16 = bool(fp16) and self.device.startswith("cuda")
         source = "local" if os.path.isdir(repo) else "github"
         # pretrained=False: веса всё равно заменяются дообученными; это не скачивает предобучение.
-        net = torch.hub.load(repo, "parseq", pretrained=False, trust_repo=True, source=source)
+        try:
+            net = torch.hub.load(repo, "parseq", pretrained=False, trust_repo=True, source=source)
+        except AttributeError as e:
+            if "jit" in str(e):
+                raise RuntimeError(
+                    f"timm 0.9.16 несовместим с torch {torch.__version__} (нет torch.jit.script). "
+                    "Поставьте torch той же версии, что при обучении OCR: "
+                    "pip install torch==2.11.0 torchvision --index-url https://download.pytorch.org/whl/cpu") from e
+            raise
         ckpt = load_torch_checkpoint(weights)
         state = ckpt["net"] if isinstance(ckpt, dict) and "net" in ckpt else ckpt
         try:

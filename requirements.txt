@@ -1,5 +1,6 @@
 # Минимальный набор для инференса. torch и torchvision подтягиваются вместе с ultralytics;
-# если нужен CPU-вариант (без CUDA, ~200 МБ вместо нескольких ГБ), поставьте torch ДО этого файла (см. README).
+# ВАЖНО: PARSeq обучался на torch 2.11.0, а timm 0.9.16 не работает с более новыми torch (нет torch.jit.script).
+# Ставьте torch==2.11.0 (см. README). Если нужен CPU-вариант (без CUDA, ~200 МБ вместо нескольких ГБ), поставьте torch ДО этого файла (см. README).
 numpy
 opencv-python-headless
 pyyaml
