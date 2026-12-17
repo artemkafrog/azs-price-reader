@@ -13,3 +13,4 @@ packages = ["azs_prices"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
